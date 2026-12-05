@@ -1,5 +1,4 @@
 from typing import Any
-from unittest.mock import patch
 
 from hypothesis import given
 from hypothesis import strategies as st
@@ -23,6 +22,5 @@ def test_student_percentage_never_exceeds_assessment_weight_limit(scores: list[i
             lambda: None,
         )
 
-    with patch.object(gradebook, "STATE", state):
-        pct_value = float(gradebook.pct("S1"))
-        assert pct_value <= 10.0
+    pct_value = float(gradebook.pct(state, "S1"))
+    assert 0.0 <= pct_value <= 10.0
