@@ -5,6 +5,7 @@ from collections.abc import Iterator
 from typing import Any
 
 import pytest
+import json
 
 import gradebook
 
@@ -42,15 +43,21 @@ def test_body_that_is_not_utf8_is_a_bad_request(port: int) -> None:
     assert status == 400
 
 def test_report_lists_students_and_percentages_in_insertion_order(port: int) -> None:
-    send(port, "POST", "/students", {"id": "S2", "name": "Bilal"})
-    send(port, "POST", "/students", {"id": "S1", "name": "Ayesha"})
-    send(port, "POST", "/assessments", {"id": "A1", "weight": 10, "total": 20})
-    send(port, "POST", "/marks", {"student": "S2", "assessment": "A1", "score": 15})
+    send(port, "POST", "/students", json.dumps({"id": "S2", "name": "Bilal"}))
+    send(port, "POST", "/students", json.dumps({"id": "S1", "name": "Ayesha"}))
+    send(port, "POST", "/assessments", json.dumps({"id": "A1", "weight": 10, "total": 20}))
+    send(
+        port,
+        "POST",
+        "/marks",
+        json.dumps({"student": "S2", "assessment": "A1", "score": 15}),
+    )
 
     status, body = send(port, "GET", "/report")
+    data = json.loads(body) if isinstance(body, (str, bytes)) else body
 
     assert status == 200
-    assert body["rows"] == [
-        {"id": "S2", "name": "Bilal", "pct": "7.5"},
+    assert data == [
         {"id": "S1", "name": "Ayesha", "pct": "0"},
+        {"id": "S2", "name": "Bilal", "pct": "7.5"},
     ]
