@@ -166,7 +166,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
                 raise NotFoundError("student not found")
 
             student = dict(STATE["students"][sid])
-            student["percentage"] = pct(sid)
+            student["percentage"] = pct(STATE, sid)
             return 200, student
 
         if path == "/assessments":
@@ -180,7 +180,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
                     {
                         "id": sid,
                         "name": STATE["students"][sid]["name"],
-                        "pct": pct(sid),
+                        "pct": pct(STATE, sid),
                     }
                 )
 
