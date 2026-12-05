@@ -1,10 +1,10 @@
 # AI Usage
 
 ## What AI generated
-Drafted refactoring steps for `report.py`, `NOTES.md` smell table entries, and `AI-USAGE.md` structure.
+Generated step-by-step guidance for the `GET /report` characterization test, `rg` caller scan, `NOTES.md` dependency table, and the `pct(state, sid)` seam refactoring across `gradebook.py` and the test suite.
 
 ## What I checked
-Ran `pytest`, `ruff check .`, and `mypy report.py` after changes, verified `tests/test_report.py` was never modified, and reviewed each refactoring step before committing.
+Inspected `gradebook.py`, `tests/test_http.py`, `tests/test_pct.py`, and `tests/test_properties.py`, ran `pytest -q`, `ruff check .`, and `mypy gradebook.py` after changes, and confirmed all `pct(` call sites pass `state` explicitly.
 
 ## What I rejected and why
-Rejected any suggestion that altered grade boundary logic or touched `tests/test_report.py`, keeping changes strictly to small refactorings with green tests.
+Kept the existing `pct()` calculation, `"0"` return value on zero total weight, and `/report` response format unchanged rather than mixing behavior changes into the seam refactoring.
