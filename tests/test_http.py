@@ -40,3 +40,17 @@ def test_get_student_handles_trailing_slashes_and_queries(
 def test_body_that_is_not_utf8_is_a_bad_request(port: int) -> None:
     status, _ = send(port, "POST", "/students", body=b"\x80\x81\x82")
     assert status == 400
+
+def test_report_lists_students_and_percentages_in_insertion_order(port: int) -> None:
+    send(port, "POST", "/students", {"id": "S2", "name": "Bilal"})
+    send(port, "POST", "/students", {"id": "S1", "name": "Ayesha"})
+    send(port, "POST", "/assessments", {"id": "A1", "weight": 10, "total": 20})
+    send(port, "POST", "/marks", {"student": "S2", "assessment": "A1", "score": 15})
+
+    status, body = send(port, "GET", "/report")
+
+    assert status == 200
+    assert body["rows"] == [
+        {"id": "S2", "name": "Bilal", "pct": "7.5"},
+        {"id": "S1", "name": "Ayesha", "pct": "0"},
+    ]
