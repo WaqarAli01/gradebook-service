@@ -110,15 +110,19 @@ def save() -> None:
         json.dump(STATE, f)
 
 
-def pct(sid: str) -> str:
-    """Return weighted percentage score for a student as a string."""
+def pct(state: dict[str, Any], sid: str) -> str:
     total = 0.0
     got = 0.0
-    for m in STATE["marks"]:
-        if m["student"] == sid:
-            assessment = STATE["assessments"].get(m["assessment"])
+    for mark in state["marks"]:
+        if mark["student"] == sid:
+            assessment = state["assessments"].get(mark["assessment"])
             if assessment:
-                got = got + float(m["score"]) * float(assessment["weight"]) / float(assessment["total"])
+                got = (
+                    got
+                    + float(mark["score"])
+                    * float(assessment["weight"])
+                    / float(assessment["total"])
+                )
                 total = total + float(assessment["weight"])
     if total == 0:
         return "0"
