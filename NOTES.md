@@ -1,8 +1,12 @@
-# Code Smells Notes
+# Lab 08 Notes
 
-| Smell | Where | Refactoring |
+
+
+## `pct(` Callers and Hidden Dependency
+
+| Caller | Hidden dependency | Change needed |
 | --- | --- | --- |
-| Unclear names | `r`, `t`, `g`, `m`, `sum_all`, `avg`, `ag`, `text` in `build_report` | Rename Variable |
-| Long function | `build_report` handles mark weighting, grade thresholds, class average, and string formatting | Extract Function |
-| Duplicate code | Repeated grade threshold `if/elif` chains for student score and class average | Extract Function |
-| Magic numbers | Grade thresholds `85`, `70`, `50` in `build_report` | Named Constant |
+| `gradebook.py:165` (`Handler._get` student detail) | `pct(sid)` reads module-level `gradebook.STATE` | Pass explicit state: `gradebook.pct(STATE, sid)` |
+| `gradebook.py:179` (`Handler._get` `/report` route) | `pct(sid)` reads module-level `gradebook.STATE` | Pass explicit state: `gradebook.pct(STATE, sid)` |
+| `tests/test_pct.py:7,12,17` | Calls `gradebook.pct("S1")` relying on patched/global `STATE` | Replace `loaded` fixture with plain `state` dict and call `gradebook.pct(state, "S1")` |
+| `tests/test_properties.py:27` | Calls `gradebook.pct("S1")` relying on patched/global `STATE` | Pass local `state` dict directly to `gradebook.pct(state, "S1")` and remove `patch.object` for `pct()` |
