@@ -1,12 +1,10 @@
-# Lab 08 Notes
+## Lab 9 — SOLID Principles and Restraint
 
+### SOLID Principles Applied (Tasks 2–5)
+- **Task 2 (Single Responsibility):** Extracted `to_csv(rows)` and `to_json(rows)` so format rendering is separated from report export and file writing.
+- **Task 3 (Open/Closed):** Replaced `if/elif` format selection with the `FORMATTERS` dictionary and `render(rows, fmt)`.
+- **Task 4 (Open/Closed):** Added `"text"` output by adding `to_text(rows)` and `"text": to_text` without modifying existing formatters.
+- **Task 5 (Dependency Inversion):** Extracted `write_file(path, text)` and injected `write: Writer = write_file` into `export_report` so tests can use a fake writer without real files.
 
-
-## `pct(` Callers and Hidden Dependency
-
-| Caller | Hidden dependency | Change needed |
-| --- | --- | --- |
-| `gradebook.py:165` (`Handler._get` student detail) | `pct(sid)` reads module-level `gradebook.STATE` | Pass explicit state: `gradebook.pct(STATE, sid)` |
-| `gradebook.py:179` (`Handler._get` `/report` route) | `pct(sid)` reads module-level `gradebook.STATE` | Pass explicit state: `gradebook.pct(STATE, sid)` |
-| `tests/test_pct.py:7,12,17` | Calls `gradebook.pct("S1")` relying on patched/global `STATE` | Replace `loaded` fixture with plain `state` dict and call `gradebook.pct(state, "S1")` |
-| `tests/test_properties.py:27` | Calls `gradebook.pct("S1")` relying on patched/global `STATE` | Pass local `state` dict directly to `gradebook.pct(state, "S1")` and remove `patch.object` for `pct()` |
+### Why No `Formatter` Base Class With Subclasses
+Each formatter is a plain function mapping rows to a string, and `FORMATTERS` dispatches by format name directly. An abstract `Formatter` class with one subclass per format would add unneeded classes and boilerplate in Python.
