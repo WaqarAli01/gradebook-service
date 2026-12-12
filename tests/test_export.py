@@ -1,7 +1,8 @@
-# tests/test_export.py
 from pathlib import Path
 from typing import Any
+
 import pytest
+
 from export import export_report
 
 ROWS: list[dict[str, Any]] = [
@@ -32,13 +33,6 @@ def test_unknown_format_is_rejected(tmp_path: Path) -> None:
         export_report(ROWS, "xml", str(path))
     assert not path.exists()
 
-def test_text_export(tmp_path: Path) -> None:
-    path = tmp_path / "report.txt"
-    export_report(ROWS, "text", str(path))
-    assert path.read_text(encoding="utf8") == (
-        "S1 Ayesha 84.0\n"
-        "S2 Bilal 40.0\n"
-    )
 
 def test_text_export(tmp_path: Path) -> None:
     path = tmp_path / "report.txt"
