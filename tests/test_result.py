@@ -1,5 +1,5 @@
 # tests/test_result.py
-from result import letter, passed
+from result import letter, passed, add_bonus
 
 
 def test_letters() -> None:
@@ -18,3 +18,7 @@ def test_letter_boundaries() -> None:
 def test_passed() -> None:
     assert passed(50) is True
     assert passed(49.9) is False
+
+def test_add_bonus() -> None:
+    assert add_bonus(80.0, 10.0) == 90.0
+    assert add_bonus(95.0, 20.0) == 100.0
