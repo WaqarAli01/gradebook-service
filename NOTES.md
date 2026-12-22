@@ -7,4 +7,4 @@
 - **Task 5 (Dependency Inversion):** Extracted `write_file(path, text)` and injected `write: Writer = write_file` into `export_report` so tests can use a fake writer without real files.
 
 ### Why No `Formatter` Base Class With Subclasses
-Each formatter is a plain function mapping rows to a string, and `FORMATTERS` dispatches by format name directly. An abstract `Formatter` class with one subclass per format would add unneeded classes and boilerplate in Python.
+Each formatter is a plain function mapping rows to a string, and `FORMATTERS` dispatches by format name directly. An abstract `Formatter` class with one subclass per format would add unneeded classes and boilerplate in Python.# Lab 10 notes
